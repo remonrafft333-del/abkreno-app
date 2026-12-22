@@ -7,12 +7,12 @@ try{if(raw)sessionStorage.setItem('abk_u',raw);else raw=sessionStorage.getItem('
 window.ME={};
 try{if(raw){const b=atob(raw.replace(/-/g,'+').replace(/_/g,'/'));ME=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}}catch(e){ME={}}
 try{const u=T&&T.initDataUnsafe&&T.initDataUnsafe.user;if(!ME.n&&u)ME.n=u.first_name}catch(e){}
-window.VER='12222047';if(!window.SNAP)fetch('v.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==VER&&!location.search.includes('v='+j.v))location.replace(location.pathname+'?v='+j.v+location.hash)}).catch(()=>{});
+window.VER='12222056';if(!window.SNAP)fetch('v.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==VER&&!location.search.includes('v='+j.v))location.replace(location.pathname+'?v='+j.v+location.hash)}).catch(()=>{});
 const URL0=window.ENGINE||'https://n8n.3abkrenoelforex.com/webhook/abk-chart?mode=app';
 window.LOAD=async l=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(URL0+(l?'&lite=1':''),{signal:c.signal,cache:'no-store'}),j=await r.json();return j&&j.ok&&j.s&&j.s.XAU?j:null}finally{clearTimeout(t)}};
 const go=async()=>{$('splb').hidden=true;$('splt').textContent='بجيبلك السوق دلوقتي';let d=null;for(let i=0;i<2&&!d;i++)try{d=await LOAD()}catch(e){}
 if(!d||Object.keys(d.s).length<10){$('splt').textContent='الأسعار مش بترد دلوقتي';$('splb').hidden=false;return}
 window.DATA={off:d.off,s:d.s,q:window.Q,news:d.news,act:d.act||[],cal:d.cal||[],vids:d.vids||[],k21:d.k21,gram:d.gram};
-const s=document.createElement('script');s.src='app.js?12222047';s.onload=()=>{$('spl').classList.add('off');setTimeout(()=>$('spl').remove(),400)};document.body.append(s)};
+const s=document.createElement('script');s.src='app.js?12222056';s.onload=()=>{$('spl').classList.add('off');setTimeout(()=>$('spl').remove(),400)};document.body.append(s)};
 $('splb').onclick=go;go();
 })();
