@@ -8,16 +8,18 @@ window.ME={};
 try{if(raw){const b=atob(raw.replace(/-/g,'+').replace(/_/g,'/'));ME=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))}}catch(e){ME={}}
 try{const u=T&&T.initDataUnsafe&&T.initDataUnsafe.user;if(!ME.n&&u)ME.n=u.first_name}catch(e){}
 let adp=0;try{adp=window.ADRUN?ADRUN():0}catch(e){}
-window.VER='12230601';if(!window.SNAP)fetch('v.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==VER&&!location.search.includes('v='+j.v))Promise.resolve(adp).then(()=>location.replace(location.pathname+'?v='+j.v+location.hash))}).catch(()=>{});
+window.VER='12230941';if(!window.SNAP)fetch('v.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==VER&&!location.search.includes('v='+j.v))Promise.resolve(adp).then(()=>location.replace(location.pathname+'?v='+j.v+location.hash))}).catch(()=>{});
 const URL0=window.ENGINE||'https://n8n.3abkrenoelforex.com/webhook/abk-chart?mode=app';
 window.LOAD=async l=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),l?20000:12000);try{const r=await fetch(URL0+(l?'&lite=1':''),{signal:c.signal,cache:'no-store'}),j=await r.json();return j&&j.ok&&j.s&&j.s.XAU?j:null}finally{clearTimeout(t)}};
 const go=async()=>{$('splb').hidden=true;$('splt').textContent='بجيبلك السوق دلوقتي';let d=null;const slow=setTimeout(()=>{$('splt').textContent='النت بطيء شوية، ثواني وهيفتح'},6000);
-try{const c=JSON.parse(localStorage.getItem('abk_sn')||'null');if(c&&!window.SNAP&&Date.now()-c.t<150000&&c.d&&c.d.s&&c.d.s.XAU)d=c.d}catch(e){}
-for(let i=0;i<3&&!d;i++)try{d=await LOAD();if(d&&!window.SNAP)try{localStorage.setItem('abk_sn',JSON.stringify({t:Date.now(),d}))}catch(e){}}catch(e){}
+// فتح سريع: لو في بيانات محفوظة قريبة والجديد اتأخر عن ثانية وربع، يفتح بيها ومكتوب «الأسعار بتتحدّث» لحد ما الجديد يوصل
+let c=null;try{c=JSON.parse(localStorage.getItem('abk_sn')||'null');if(!c||window.SNAP||!c.d||!c.d.s||!c.d.s.XAU||Object.keys(c.d.s).length<10||!(Date.now()-c.t<432e5))c=null}catch(e){c=null}
+const get=async()=>{for(let i=0;i<3;i++)try{const x=await LOAD();if(x){if(!window.SNAP)try{localStorage.setItem('abk_sn',JSON.stringify({t:Date.now(),d:x}))}catch(e){}return x}}catch(e){}return null};
+if(c&&Date.now()-c.t<20000)d=c.d;else{const F=get();if(c){d=await Promise.race([F,new Promise(r=>setTimeout(()=>r(null),1250))]);if(!d){d=c.d;window.STALE=c.t;window.FRESH=F}}else d=await F}
 clearTimeout(slow);
 if(!d||Object.keys(d.s).length<10){$('splt').textContent='الأسعار مش بترد دلوقتي';$('splb').hidden=false;return}
 window.DATA={off:d.off,s:d.s,q:window.Q,news:d.news,act:d.act||[],cal:d.cal||[],vids:d.vids||[],k21:d.k21,gram:d.gram};
-if(adp){const l=document.createElement('link');l.rel='preload';l.as='script';l.href='app-12230601.js';document.head.append(l);await adp}
-const s=document.createElement('script');s.src='app-12230601.js';s.onerror=()=>{s.remove();$('splt').textContent='النت قطع والتطبيق بيحمّل';$('splb').hidden=false;$('splb').onclick=()=>location.reload()};s.onload=()=>{try{sessionStorage.removeItem('abk_rl')}catch(e){}$('spl').classList.add('off');setTimeout(()=>$('spl').remove(),400);if(window.ADA&&window.adGo)setTimeout(()=>window.adGo(),500)};document.body.append(s)};
+if(adp){const l=document.createElement('link');l.rel='preload';l.as='script';l.href='app-12230941.js';document.head.append(l);await adp}
+const s=document.createElement('script');s.src='app-12230941.js';s.onerror=()=>{s.remove();$('splt').textContent='النت قطع والتطبيق بيحمّل';$('splb').hidden=false;$('splb').onclick=()=>location.reload()};s.onload=()=>{try{sessionStorage.removeItem('abk_rl')}catch(e){}window.SPLOK&&SPLOK();if(window.ADA&&window.adGo)setTimeout(()=>window.adGo(),500)};document.body.append(s)};
 $('splb').onclick=go;go();
 })();
