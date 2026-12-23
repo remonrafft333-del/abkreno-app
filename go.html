@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>عبقرينو</title>
+<style>html,body{height:100%;margin:0;background:#0e0f12;color:#f3efe6;font:500 17px/1.7 system-ui,sans-serif}main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:0 24px;box-sizing:border-box}p{margin:0}i{width:34px;height:34px;border-radius:50%;border:3px solid #3a3426;border-top-color:#e2b657;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(1turn)}}a{color:#e2b657;padding:10px 18px;visibility:hidden}a.on{visibility:visible}</style></head>
+<body><main><i></i><p>بنفتحلك الصفحة…</p><a id="a" href="https://t.me/abkrenoAiBot">لو مفتحتش، دوس هنا</a></main>
+<script>
+(function(){
+  var EX='https://one.exness-track.com/a/w0wcqjn0u4',BOT='https://t.me/abkrenoAiBot',API='https://n8n.3abkrenoelforex.com/webhook/abk-app-chat',q=new URLSearchParams(location.search),x=q.get('x'),u=q.get('u'),a=document.getElementById('a'),w='',done=0;
+  try{w=localStorage.getItem('gw')||''}catch(e){}
+  if(!/^[a-z0-9]{8,16}$/.test(w)){w='';while(w.length<12)w+=Math.random().toString(36).slice(2);w=w.slice(0,12);try{localStorage.setItem('gw',w)}catch(e){}}
+  function go(l){if(done)return;done=1;a.href=l;location.replace(l)}
+  setTimeout(function(){a.className='on'},2500);
+  if(u===null){ // Exness: التحويل فوري والعدّ في الخلفية
+    a.href=EX;
+    if(x){var b=JSON.stringify({a:'go',l:x,w:w}),s=false;try{s=navigator.sendBeacon(API,b)}catch(e){}if(!s)try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:b,keepalive:true}).catch(function(){})}catch(e){}}
+    go(EX);
+  }else{
+    setTimeout(function(){go(BOT)},8000);
+    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({a:'go',l:u,w:w,u:1})}).then(function(r){return r.json()}).then(function(j){go(j&&/^https:\/\//.test(j.u||'')?j.u:BOT)}).catch(function(){go(BOT)});
+  }
+})();
+</script></body></html>
