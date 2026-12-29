@@ -1,6 +1,7 @@
 #!/bin/bash
-# Abkreno reel exporter: a small separate service (port 8002, docker bridge only). Does not touch n8n or the other servers.
+# Abkreno reel exporter: a small separate service (port 8005, docker bridge only). Does not touch n8n or the other servers.
 set -e
+if ! systemctl is-active -q abk-reel && ss -ltn | grep -q ":8005 "; then echo "PORT 8005 BUSY, nothing installed"; exit 1; fi
 D=/opt/abk-reel; mkdir -p $D
 echo "[1/4] files"
 cat > $D/abk_reel.py <<'PYEOF'
@@ -10,7 +11,7 @@ import base64, json, os, re, time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from playwright.sync_api import sync_playwright
 
-HOST, PORT = os.environ.get("ABK_HOST", "172.17.0.1"), int(os.environ.get("ABK_PORT", "8002"))
+HOST, PORT = os.environ.get("ABK_HOST", "172.17.0.1"), int(os.environ.get("ABK_PORT", "8005"))
 BASE = os.environ.get("ABK_BASE", "https://remonrafft333-del.github.io/abkreno-app/")
 ARGS = ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"]
 PW = sync_playwright().start()
@@ -99,12 +100,12 @@ MemoryMax=1800M
 [Install]
 WantedBy=multi-user.target
 EOF
-if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then ufw allow from 172.16.0.0/12 to any port 8002 proto tcp >/dev/null; fi
+if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then ufw allow from 172.16.0.0/12 to any port 8005 proto tcp >/dev/null; fi
 systemctl daemon-reload; systemctl enable -q abk-reel; systemctl restart abk-reel
 # close leftover browser pages from the card server that have been open for more than 5 minutes (a card takes seconds)
 K=$(ps -eo pid=,etimes=,args= | awk '$2>300 && /\/tmp\/shot_[A-Za-z0-9_]+\/page.html/ && !/awk/ {print $1}'); [ -n "$K" ] && kill $K 2>/dev/null; echo "old pages closed: $(echo $K | wc -w)"
 echo "[4/4] test"
-U=http://172.17.0.1:8002; for i in $(seq 1 30); do curl -s -m 2 $U/ >/dev/null && break; sleep 1; done
+U=http://172.17.0.1:8005; for i in $(seq 1 30); do curl -s -m 2 $U/ >/dev/null && break; sleep 1; done
 t(){ curl -s -m 180 -o /tmp/abk_t.mp4 -w "$1: code %{http_code}, %{size_download} bytes, %{time_total} sec\n" -H 'Content-Type: application/json' -d "$2" $U/reel; [ $(stat -c %s /tmp/abk_t.mp4) -lt 2000 ] && head -c 400 /tmp/abk_t.mp4 && echo; true; }
 N='{"js":"fbr-3.js","job":{"kind":"now","o":{"name":"Test","per":"","act":"-1.9","exp":"6.8","d":-1,"ts":1798472299,"fx":[{"k":"USD","v":"x"}],"why":"test"}}}'
 t FAST "$N"; t FAST2 "$N"
