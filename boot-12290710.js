@@ -42,7 +42,7 @@ if(T&&T.initData&&!ME.adm&&!window.SNAP)MEP=(async()=>{for(let i=0;i<2;i++)try{c
 if(r&&r.ok&&r.me){if(/^#join:/.test(r.me.n)){JOIN=[...r.me.n.slice(6)];if(OPN)JN(JOIN).then(()=>location.reload());return 0}Object.assign(ME,r.me);try{localStorage.setItem(MK,JSON.stringify(r.me))}catch(e){}return 1}if(r&&r.e==='soon'){LOCK=1;return 0}if(r&&r.e==='auth')return 0}catch(e){}return 0})();
 if(MEP)try{Object.assign(ME,JSON.parse(localStorage.getItem(MK)||'{}'),{adm:0,ok:0})}catch(e){}
 let adp=0;try{adp=window.ADRUN&&!window.AMW?ADRUN():0}catch(e){}
-window.VER='12290640';if(!window.SNAP)fetch((BT?'vt':'v')+'.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==VER&&!location.search.includes('v='+j.v))Promise.resolve(adp).then(()=>location.replace(location.pathname+'?v='+j.v+location.hash))}).catch(()=>{});
+window.VER='12290710';if(!window.SNAP)fetch((BT?'vt':'v')+'.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==VER&&!location.search.includes('v='+j.v))Promise.resolve(adp).then(()=>location.replace(location.pathname+'?v='+j.v+location.hash))}).catch(()=>{});
 const URL0=window.ENGINE||'https://n8n.3abkrenoelforex.com/webhook/abk-chart?mode=app';
 window.LOAD=async l=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),l?20000:12000);try{const r=await fetch(URL0+(l?'&lite=1':''),{signal:c.signal,cache:'no-store'}),j=await r.json();return j&&j.ok&&j.s&&j.s.XAU?j:null}finally{clearTimeout(t)}};
 const go=async()=>{$('splb').hidden=true;$('splt').textContent='بجيبلك السوق دلوقتي';let d=null;const slow=setTimeout(()=>{$('splt').textContent='النت بطيء شوية، ثواني وهيفتح'},6000);
@@ -54,7 +54,7 @@ clearTimeout(slow);
 if(!d||Object.keys(d.s).length<10){$('splt').textContent='الأسعار مش بترد دلوقتي';$('splb').hidden=false;return}
 window.DATA={off:d.off,s:d.s,q:window.Q,news:d.news,act:d.act||[],cal:d.cal||[],vids:d.vids||[],k21:d.k21,gram:d.gram};
 if(MEP){await Promise.race([MEP,new Promise(r=>setTimeout(r,4500))]);if(LOCK){$('splt').textContent='البرنامج هيفتح قريب جدًا';const b=$('splb');b.textContent='افتح البوت';b.hidden=false;b.onclick=()=>{try{T.openTelegramLink('https://t.me/abkrenoAiBot')}catch(e){location.href='https://t.me/abkrenoAiBot'}};return}OPN=1;if(JOIN)await JN(JOIN);if(!ME.ok)try{Object.assign(ME,JSON.parse(localStorage.getItem(MK)||'{}'),{adm:0})}catch(e){}}
-if(adp){const l=document.createElement('link');l.rel='preload';l.as='script';l.href='app-12290640.js';document.head.append(l);await adp}
-const s=document.createElement('script');s.src='app-12290640.js';s.onerror=()=>{s.remove();$('splt').textContent='النت قطع والتطبيق بيحمّل';$('splb').hidden=false;$('splb').onclick=()=>location.reload()};s.onload=()=>{try{sessionStorage.removeItem('abk_rl')}catch(e){}window.SPLOK&&SPLOK();if(window.ADA&&window.adGo)setTimeout(()=>window.adGo(),500)};document.body.append(s)};
+if(adp){const l=document.createElement('link');l.rel='preload';l.as='script';l.href='app-12290710.js';document.head.append(l);await adp}
+const s=document.createElement('script');s.src='app-12290710.js';s.onerror=()=>{s.remove();$('splt').textContent='النت قطع والتطبيق بيحمّل';$('splb').hidden=false;$('splb').onclick=()=>location.reload()};s.onload=()=>{try{sessionStorage.removeItem('abk_rl')}catch(e){}window.SPLOK&&SPLOK();if(window.ADA&&window.adGo)setTimeout(()=>window.adGo(),500)};document.body.append(s)};
 $('splb').onclick=go;go();
 })();
