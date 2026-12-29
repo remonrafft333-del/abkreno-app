@@ -101,6 +101,8 @@ WantedBy=multi-user.target
 EOF
 if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then ufw allow from 172.16.0.0/12 to any port 8002 proto tcp >/dev/null; fi
 systemctl daemon-reload; systemctl enable -q abk-reel; systemctl restart abk-reel
+# close leftover browser pages from the card server that have been open for more than 5 minutes (a card takes seconds)
+K=$(ps -eo pid=,etimes=,args= | awk '$2>300 && /\/tmp\/shot_[A-Za-z0-9_]+\/page.html/ && !/awk/ {print $1}'); [ -n "$K" ] && kill $K 2>/dev/null; echo "old pages closed: $(echo $K | wc -w)"
 echo "[4/4] test"
 U=http://172.17.0.1:8002; for i in $(seq 1 30); do curl -s -m 2 $U/ >/dev/null && break; sleep 1; done
 t(){ curl -s -m 180 -o /tmp/abk_t.mp4 -w "$1: code %{http_code}, %{size_download} bytes, %{time_total} sec\n" -H 'Content-Type: application/json' -d "$2" $U/reel; [ $(stat -c %s /tmp/abk_t.mp4) -lt 2000 ] && head -c 400 /tmp/abk_t.mp4 && echo; true; }
