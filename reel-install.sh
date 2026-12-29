@@ -6,7 +6,7 @@ D=/opt/abk-reel; mkdir -p $D
 echo "[1/4] files"
 cat > $D/abk_reel.py <<'PYEOF'
 #!/usr/bin/env python3
-# Abkreno reel exporter: POST /reel {"js":"fbr-3.js","job":{...}} -> mp4
+# Abkreno reel exporter: POST /reel {"js":"fbr-4.js","job":{...}} -> mp4
 import base64, json, os, re, time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from playwright.sync_api import sync_playwright
@@ -107,7 +107,7 @@ K=$(ps -eo pid=,etimes=,args= | awk '$2>300 && /\/tmp\/shot_[A-Za-z0-9_]+\/page.
 echo "[4/4] test"
 U=http://172.17.0.1:8005; for i in $(seq 1 30); do curl -s -m 2 $U/ >/dev/null && break; sleep 1; done
 t(){ curl -s -m 180 -o /tmp/abk_t.mp4 -w "$1: code %{http_code}, %{size_download} bytes, %{time_total} sec\n" -H 'Content-Type: application/json' -d "$2" $U/reel; [ $(stat -c %s /tmp/abk_t.mp4) -lt 2000 ] && head -c 400 /tmp/abk_t.mp4 && echo; true; }
-N='{"js":"fbr-3.js","job":{"kind":"now","o":{"name":"Test","per":"","act":"-1.9","exp":"6.8","d":-1,"ts":1798472299,"fx":[{"k":"USD","v":"x"}],"why":"test"}}}'
+N='{"js":"fbr-4.js","job":{"kind":"now","o":{"name":"Test","per":"","act":"-1.9","exp":"6.8","d":-1,"ts":1798472299,"fx":[{"k":"USD","v":"x"}],"why":"test"}}}'
 t FAST "$N"; t FAST2 "$N"
-t HOUR '{"js":"fbr-3.js","job":{"kind":"after","act":[{"ts":29967210,"k":"مؤشر PCE الأساسي (سنوي)","f":"🇺🇸","a":"3.4%","e":"3.3%"}]}}'
+t HOUR '{"js":"fbr-4.js","job":{"kind":"after","act":[{"ts":29967210,"k":"مؤشر PCE الأساسي (سنوي)","f":"🇺🇸","a":"3.4%","e":"3.3%"}]}}'
 rm -f /tmp/abk_t.mp4; echo "DONE"
